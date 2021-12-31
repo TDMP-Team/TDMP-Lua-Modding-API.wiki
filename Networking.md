@@ -1,3 +1,5 @@
+# Getting started
+
 If your mod requires TDMP support (For example, your mod is a weapon), you must network all stuff which need to be happened on all clients
 In case with guns it would be only the moment when player shoots.
 To start work with networking you need to include networking file
