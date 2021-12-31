@@ -114,9 +114,9 @@ TDMP_ClientStartEvent("PlayerClickedX", {
 })
 ```
 * (SERVER ONLY) `var` Receiver - Clients who'd receive event. It can be three types:
-1. `enum` - Enum `TDMP.Enums.Receiver`, where you have only two fields:
-* `TDMP.Enums.Receiver.All` - Send to everyone, including server
-* `TDMP.Enums.Receiver.ClientsOnly` - Send to everyone, excluding server
+1. `enum` - Enum `TDMP.Enums.Receiver`, where you have only two fields:<br>
+&emsp; `TDMP.Enums.Receiver.All` - Send to everyone, including server<br>
+&emsp; `TDMP.Enums.Receiver.ClientsOnly` - Send to everyone, excluding server<br>
 2. `string` - SteamId to send event to
 3. `table` - table of SteamIds to send event to
 
