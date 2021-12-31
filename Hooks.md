@@ -75,7 +75,7 @@ end
 ***
 
 # Default hooks
-List of default hooks which TDMP calls. First word is table key, second is parameter type
+List of default hooks which TDMP calls. First word is a table key, second is parameter type
 
 ## TDMP_BulletFlyBy
 Calls when TDMP bullet flying by the local player's head. It pushes table with these parameters:
