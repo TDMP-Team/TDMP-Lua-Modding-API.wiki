@@ -1,0 +1,27 @@
+# Getting started
+TDMP uses it's own ballistics system, which is whole based on Lua (What makes it easier to mod). To use TDMP's ballistics, include this file:
+```lua
+#include "tdmp/ballistics.lua"
+```
+# Usage
+TDMP ballistics has only one function, which is called `Ballistics:Shoot`
+```lua
+Ballistics:Shoot(table projectileData)
+```
+1. `table` data - Table of projectile's settings which contains:
+* `enum` `Type` - Type of the projectile. Can be `Ballistics.Type.Bullet` or `Ballistics.Type.Rocket`
+* `string` `Owner` - Owner of the projectile, aka the guy who shot it
+* `Vector` `Pos` - Position where shoot from
+* `Vector` `Dir` - Direction where shoot at (Normalised vector)
+* `Vector` `Vel` - Velocity of the projectile (Vector)
+* If `Type` field is "Bullet", then use these parameters for damage:<br>
+&emsp;1. `float` `Soft` = Hole radius for soft materials<br>
+&emsp;2. `float` `Medium` = Hole radius for medium materials. Default `0`.<br>
+&emsp;3. `float` `Hard` = Hole radius for hard materials. Default `0`.<br>
+* Otherwise if `Type` field is "Rocket", then use these parameters for damage:<br>
+&emsp;`float` `Explosion` = Explosion size from 0.5 to 4.0<br>
+* `float` `Damage` - damage to player (0-1). Default zero
+* `bool` `NoHole` - if true, then do not create a hole
+* `int` `Life` - how many penetrations(like how many walls can pass through) can be?
+* `float` `Gravity`(optional) - Gravity of the projectile (-1 for example would drag projectile to the ground)
+* `bool` `HitPlayerAndContinue`(optional) - if true, projectile won't be removed after it hit a player. Otherwise, once projectile hit a player, it would be removed
