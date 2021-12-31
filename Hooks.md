@@ -70,3 +70,41 @@ function tick()
 		end)
 	end
 end
+```
+
+***
+
+# Default hooks
+List of default hooks which TDMP calls. First word is table key, second is parameter type
+
+## TDMP_BulletFlyBy
+Calls when TDMP bullet flying by the local player's head. It pushes table with these parameters:
+* `[1]` `Vector` = current bullet pos
+* `[2]` `Vector` = next bullet pos, if it won't hit anything
+* `[3]` `Vector` = where bullet was shot from
+* `[4]` `string` = bullet's owner (if any)
+* `[5]` `var` = bullet's custom data (if any)
+
+***
+## TDMP_PlayerDamaged
+Calls when TDMP projectile damaged a player. Pushes table with these parameters:
+* `Pos` `Vector` = current bullet pos
+* `Damage` `float` = how much damage was applied to a player
+* `Hit` `string` = which part of body was shot? Can be "Legs", "Body" and "Head"
+* `ID` `string` = steamId of a player who was damaged
+
+***
+
+## TDMP_ProjectileHit
+Calls when TDMP projectile hit something but not a player. Pushes table with these parameters:
+* `Pos` `Vector` = current projectile pos
+* `ShotFrom` `Vector` = where projectile was shot from
+* `Owner` `string` = steamId of projectile's owner (if any)
+* `Data` `var` = projectile's custom data (if any)
+* `Life` `int` = projectile's life (How many penetrations left)
+* `Type` `int` = projectile's type from `Ballistics.Type` enum
+
+***
+
+## Shoot
+Calls each time when `Ballistics:Shoot` being called. You can override that hook for making your own ballistics system handle the process. It passes table from `Ballistics:Shoot` function, which you can find on Ballistics page
