@@ -5,6 +5,7 @@ TDMP uses it's own ballistics system, which is whole based on Lua (What makes it
 ```
 # Usage
 TDMP ballistics has only one function, which is called `Ballistics:Shoot`
+## Ballistics:Shoot
 ```lua
 Ballistics:Shoot(table projectileData)
 ```
