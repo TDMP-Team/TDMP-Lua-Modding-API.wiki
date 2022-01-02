@@ -60,7 +60,7 @@ Returns whether or not given player is local player
 
 ***
 
-## TDMP_GetPlayerBodyEnabled
+## TDMP_GetPlayerBodyEnabled (comes in TDMP v0.1.2)
 ```lua
 TDMP_GetPlayerBodyEnabled(int playerId)
 ```
