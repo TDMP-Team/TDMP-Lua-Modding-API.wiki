@@ -108,3 +108,25 @@ Calls when TDMP projectile hit something but not a player. Pushes table with the
 
 ## Shoot
 Calls each time when `Ballistics:Shoot` being called. You can override that hook for making your own ballistics system handle the process. It passes table from `Ballistics:Shoot` function, which you can find on Ballistics page
+
+***
+
+## ConnectedToServer
+Calls when local player has connected to the server.
+
+***
+
+## ServerConnectionClosed
+Calls when server has closed connection (i.e. host left)
+
+***
+
+## PlayerDisconnected
+Calls when player has disconnected. Pushes player's steamid as a string
+
+***
+
+## PlayerBodyCreated
+Calls each time when player's body was created.
+* `[1]` `string` = SteamID of player who's body was created
+* `[2]` `int` = player's id in TDMP table
