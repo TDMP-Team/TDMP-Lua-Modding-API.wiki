@@ -190,7 +190,7 @@ Returns player's id in TDMP table
 ```lua
 Player:Health()
 ```
-Returns current health of player
+Returns current player's health in range 0-1
 
 ***
 
