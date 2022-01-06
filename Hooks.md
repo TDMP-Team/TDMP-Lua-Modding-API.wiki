@@ -130,3 +130,8 @@ Calls when player has disconnected. Pushes player's steamid as a string
 Calls each time when player's body was created.
 * `[1]` `string` = SteamID of player who's body was created
 * `[2]` `int` = player's id in TDMP table
+
+## ToolTransformSync (comes in TDMP v0.1.2)
+Calls each tick if player is holding tool with TDMP support. Originally used for syncing transform of tools in v0.1.2.<br>
+This can be used for syncing some of the features of your custom tools, for example animations or attachments.<br>
+Pushes player's steamid as a string
