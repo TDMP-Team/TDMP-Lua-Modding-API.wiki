@@ -101,7 +101,7 @@ Calls when TDMP projectile hit something but not a player. Pushes table with the
 * `ShotFrom` `Vector` = where projectile was shot from
 * `Owner` `string` = steamId of projectile's owner (if any)
 * `Data` `var` = projectile's custom data (if any)
-* `Life` `int` = projectile's life (How many penetrations left)
+* `Life` `int` = projectile's life (How many voxels to penetrate)
 * `Type` `int` = projectile's type from `Ballistics.Type` enum
 
 ***
