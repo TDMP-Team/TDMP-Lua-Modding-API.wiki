@@ -103,6 +103,7 @@ Calls when TDMP projectile hit something but not a player. Pushes table with the
 * `Data` `var` = projectile's custom data (if any)
 * `Life` `int` = projectile's life (How many voxels to penetrate)
 * `Type` `int` = projectile's type from `Ballistics.Type` enum
+* `Hit` `Vector` = projectile's hit position
 
 ***
 
@@ -131,7 +132,16 @@ Calls each time when player's body was created.
 * `[1]` `string` = SteamID of player who's body was created
 * `[2]` `int` = player's id in TDMP table
 
-## ToolTransformSync (comes in TDMP v0.1.2)
-Calls each tick if player is holding tool with TDMP support. Originally used for syncing transform of tools in v0.1.2.<br>
+***
+
+## PlayerDied
+Calls when player has died.
+* `[1]` `string` = SteamID of player who's body was created
+* `[2]` `int` = player's id in TDMP table
+
+***
+
+## ToolTransformSync
+Calls each tick if player is holding tool with TDMP support. Originally used for syncing transform of tools in v0.2.0.<br>
 This can be used for syncing some of the features of your custom tools, for example animations or attachments.<br>
 Pushes player's steamid as a string
