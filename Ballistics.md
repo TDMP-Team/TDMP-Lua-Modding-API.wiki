@@ -26,3 +26,4 @@ Ballistics:Shoot(table projectileData)
 * `int` `Life` - how many penetrations(like how many walls can pass through) can be?
 * `float` `Gravity`(optional) - Gravity of the projectile (-1 for example would drag projectile to the ground)
 * `bool` `HitPlayerAndContinue`(optional) - if true, projectile won't be removed after it hit a player. Otherwise, once projectile hit a player, it would be removed
+* `float` `Impulse` (optional) - How much impulse to apply to the hitten body? Default `0`
