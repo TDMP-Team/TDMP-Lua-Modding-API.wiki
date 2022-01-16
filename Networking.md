@@ -15,7 +15,8 @@ TDMP_RegisterEvent(string networkEventName, function callback)
 Registers a new event (callback function) when client or servers calls it with `TDMP_ClientStartEvent` or `TDMP_ServerStartEvent`.
 Callback function has only one argument and it's a custom string which was passed from "StartEvent" functions, otherwise this string is equal to empty - ""
 1. `string` networkEventName - Unique name of any of your custom events
-2. `function` callback(string) - A callback function to be called on event receive
+2. `function` callback(string data, string sender) - A callback function to be called on event receive where `data` is string data which was sent and
+`sender`(SERVER ONLY) is a player who sent event
 
 Example:
 ```lua
