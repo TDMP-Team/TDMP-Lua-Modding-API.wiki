@@ -60,7 +60,7 @@ Returns whether or not given player is local player
 
 ***
 
-## TDMP_GetPlayerBodyEnabled (comes in TDMP v0.1.2)
+## TDMP_GetPlayerBodyEnabled
 ```lua
 TDMP_GetPlayerBodyEnabled(int playerId)
 ```
@@ -210,3 +210,19 @@ Player:Health() <= 0
 Player:CurrentTool()
 ```
 Returns current active tool of this player
+
+***
+
+### Player:GetToolTransform
+```lua
+Player:GetToolTransform()
+```
+Returns transform of player's active tool
+
+***
+
+### Player:GetToolBody
+```lua
+Player:GetToolBody()
+```
+Returns handle of player's active tool's model (if tool exists)
