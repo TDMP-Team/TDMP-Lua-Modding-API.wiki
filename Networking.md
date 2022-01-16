@@ -20,7 +20,8 @@ Callback function has only one argument and it's a custom string which was passe
 
 Example:
 ```lua
-TDMP_RegisterEvent("PlayerClickedX", function(steamId)
+TDMP_RegisterEvent("PlayerClickedX", function(data, sender)
+	local steamId = sender or data -- 
 	DebugPrint(steamId .. " has clicked X on keyboard!")
 
 	--[[-------------------------------------------------------------------------
@@ -33,8 +34,8 @@ TDMP_RegisterEvent("PlayerClickedX", function(steamId)
 		Receiver = TDMP.Enums.Receiver.ClientsOnly, -- We've received that event already so we need to broadcast it only to clients, not again to ourself
 		Reliable = true,
 
-		DontPack = true, -- we're sending only steamId so it don't need to be packed as json
-		Data = steamId
+		DontPack = true, -- We need to let other clients know about who sent event, so it's just steamId and we don't need to pack it as json
+		Data = sender
 	})
 end)
 ```
@@ -50,14 +51,13 @@ Sends an event to the server
 Example:
 ```lua
 -- Example of how to call event above
-LocalSteamId = TDMP_LocalSteamId()
 function tick()
 	if InputPressed("x") then
 		TDMP_ClientStartEvent("PlayerClickedX", {
 			Reliable = true,
 
-			DontPack = true, -- we're sending only steamId so it don't need to be packed as json
-			Data = LocalSteamId
+			DontPack = true, -- We don't have to send our steamId to the server cuz in TDMP 0.2.0 server already knows who sent event to it. 
+			Data = ""        -- So since Data is empty string, we don't need to pack it as json
 		})
 	end
 end
@@ -109,12 +109,12 @@ TDMP_ClientStartEvent("GunShot", {
 TDMP_ClientStartEvent("PlayerClickedX", {
 	Reliable = true,
 	
-	-- But here we're sending only our SteamId, so it doesn't need to be [acked to json table.
+	-- But here we aren't sending anything so we don't need to pack it as json
 	DontPack = true, -- that's why we're setting this to true, so it would just convert `Data` to a string, if needed
-	Data = TDMP_LocalSteamId()
+	Data = ""
 })
 ```
-* (SERVER ONLY) `var` Receiver - Clients who'd receive event. It can be three types:
+* (SERVER ONLY) `var` Receiver - Client(s) who'd receive event. It can be three types:
 1. `enum` - Enum `TDMP.Enums.Receiver`, where you have only two fields:<br>
 &emsp; `TDMP.Enums.Receiver.All` - Send to everyone, including server<br>
 &emsp; `TDMP.Enums.Receiver.ClientsOnly` - Send to everyone, excluding server<br>
