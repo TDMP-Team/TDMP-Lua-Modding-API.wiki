@@ -93,8 +93,8 @@ Calls when TDMP projectile hit something but not a player. Pushes table with the
 * `ShotFrom` `Vector` = where projectile was originally shot from
 * `Owner` `string` = steamId of projectile's owner (if any)
 * `Data` `var` = projectile's custom data (if any)
-* `Life` `int` = projectile's life (How many voxels/walls to penetrate)
-* `Type` `int` = projectile's type from `Ballistics.Type` enum
+* `Life` `number` = projectile's life (How many voxels/walls to penetrate)
+* `Type` `number` = projectile's type from `Ballistics.Type` enum
 * `Hit` `Vector` = projectile's hit position
 
 ***
@@ -122,21 +122,21 @@ Calls when player has disconnected. Pushes player's steamid as a string
 ## PlayerBodyCreated
 Calls each time when player's body was created.
 * `[1]` `string` = SteamID of player who's body was created
-* `[2]` `int` = player's id in TDMP table
+* `[2]` `number` = player's id in TDMP table
 
 ***
 
 ## PlayerCorpseCreated
 Calls each time when player's corpse (ragdoll) was created.
 * `[1]` `string` = SteamID of player who's body was created
-* `[2]` `int` = player's id in TDMP table
+* `[2]` `number` = player's id in TDMP table
 
 ***
 
 ## PlayerDied
 Calls when player has died.
 * `[1]` `string` = SteamID of player who's body was created
-* `[2]` `int` = player's id in TDMP table
+* `[2]` `number` = player's id in TDMP table
 
 ***
 
