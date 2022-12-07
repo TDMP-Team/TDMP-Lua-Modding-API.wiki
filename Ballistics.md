@@ -22,9 +22,9 @@ Can be one of these: `Ballistics.Type.Bullet`, `Ballistics.Type.Laser`, `Ballist
 &emsp;3. `float` `Hard` = Hole radius for hard materials. Default `0`.<br>
 * Otherwise if `Type` field is "Rocket", then use these parameters for damage:<br>
 &emsp;`float` `Explosion` = Explosion size from 0.5 to 4.0<br>
-* `float` `Damage` - damage to player (0-1). Default zero
+* `number` `Damage` - damage to player (0-1). Default zero
 * `bool` `NoHole` - if true, then do not create a hole
-* `int` `Life` - how many penetrations(like how many walls can pass through) can be?
-* `float` `Gravity`(optional) - Gravity of the projectile (-1 for example would drag projectile to the ground)
+* `number` `Life` - how many penetrations(like how many walls can pass through) can be?
+* `number` `Gravity`(optional) - Gravity of the projectile (-1 for example would drag projectile to the ground)
 * `bool` `HitPlayerAndContinue`(optional) - if true, projectile won't be removed after it hit a player. Otherwise, once projectile hit a player, it would be removed
-* `float` `Impulse` (optional) - How much impulse to apply to the hitten body? Default `0`
+* `number` `Impulse` (optional) - How much impulse to apply to the hitten body? Default `0`
