@@ -1,4 +1,5 @@
 TDMP Hooks are made for "talking" between different Teardown mods, since all of them are placed in their own environment. Some of hooks also being called by TDMP itself.
+In short words: Calls callback function in all existing mods, if they've registered one
 
 # How to use hooks
 
@@ -13,17 +14,13 @@ You should include file from modding API, to make it easier to work with
 ```lua
 Hook_AddListener(string eventName, string id, function callback)
 ```
-Adds a new listener to the `eventName` event. You **must** call `TDMP_Hook_Queue` in `tick` function, to receive any events
+Adds a new listener to the `eventName` event. **Note** that listener *should* be added outside any functions for better modding support. You still can add your listener inside of `init` function if you really want to.
 1. `string` eventName - The event which you want to listen to
 2. `string` id - Unique name of your hook. You can override any registered listeners with the same names.
 3. `function` callback(string jsonData) - function to be called when event runs
 
 Example:
 ```lua
-function tick()
-	TDMP_Hook_Queue()
-end
-
 -- Each time when player is damaged by a bullet, prints in console SteamID of victim, part of a body which was hitten, and how much damage applied
 Hook_AddListener("TDMP_PlayerDamaged", "PrintStuffWhenDamageSomebody", function(jsonData)
 	local data = json.decode(jsonData)
@@ -56,19 +53,14 @@ end
 ***
 
 ## How to override default/existing hooks
-If you want to override any default TDMP's hook listeners or somebody else's hook listener, you need to make sure that needed hook was registered already
-and then override it with your hook. Example:
+If you want to override any default TDMP's hook listeners or somebody else's hook listener, you'll have to call `Hook_AddListener` inside of `init` function, and set `id` to exact the same as the one you want to override, example:
 ```lua
-local override = false
-function tick()
-	TDMP_Hook_Queue() -- We shouldn't forget about calling this function since we're using Hook_AddListener 
-	
-	if not override and Hook_Exists("Shoot", "TDMP_DefaultShoot") then -- checks if TDMP's hook exists
-		override = true
-		Hook_AddListener("Shoot", "TDMP_DefaultShoot", function(shootData)
-			-- Our custom shooting method or whatever you want
-		end)
-	end
+function init()
+	-- overrides TDMP's shooting hook, which being called when using Ballistics:Shoot function.
+	Hook_AddListener("Shoot", "TDMP_DefaultShoot", function(shootData)
+		-- TDMP's "Shoot" hook won't be called anymore and weapons won't work as well
+		-- You can add here your own shooting method, but you can't call TDMP's one anymore
+	end)
 end
 ```
 
@@ -90,7 +82,7 @@ Calls when TDMP bullet flying by the local player's head. It pushes table with t
 Calls when TDMP projectile damaged a player. Pushes table with these parameters:
 * `Pos` `Vector` = current bullet pos
 * `Damage` `float` = how much damage was applied to a player
-* `Hit` `string` = which part of body was shot? Can be "Legs", "Body" and "Head"
+* `Hit` `string` = which part of body was shot? Can be `Legs`, `Body` or `Head`
 * `ID` `string` = steamId of a player who was damaged
 
 ***
@@ -98,10 +90,10 @@ Calls when TDMP projectile damaged a player. Pushes table with these parameters:
 ## TDMP_ProjectileHit
 Calls when TDMP projectile hit something but not a player. Pushes table with these parameters:
 * `Pos` `Vector` = current projectile pos
-* `ShotFrom` `Vector` = where projectile was shot from
+* `ShotFrom` `Vector` = where projectile was originally shot from
 * `Owner` `string` = steamId of projectile's owner (if any)
 * `Data` `var` = projectile's custom data (if any)
-* `Life` `int` = projectile's life (How many voxels to penetrate)
+* `Life` `int` = projectile's life (How many voxels/walls to penetrate)
 * `Type` `int` = projectile's type from `Ballistics.Type` enum
 * `Hit` `Vector` = projectile's hit position
 
@@ -134,6 +126,13 @@ Calls each time when player's body was created.
 
 ***
 
+## PlayerCorpseCreated
+Calls each time when player's corpse (ragdoll) was created.
+* `[1]` `string` = SteamID of player who's body was created
+* `[2]` `int` = player's id in TDMP table
+
+***
+
 ## PlayerDied
 Calls when player has died.
 * `[1]` `string` = SteamID of player who's body was created
@@ -141,7 +140,22 @@ Calls when player has died.
 
 ***
 
-## ToolTransformSync
-Calls each tick if player is holding tool with TDMP support. Originally used for syncing transform of tools in v0.2.0.<br>
-This can be used for syncing some of the features of your custom tools, for example animations or attachments.<br>
-Pushes player's steamid as a string
+## PlayerSpawnedEntity
+Calls when player has spawned something using Spawn menu.
+* `[1]` `string` = SteamID of player who's body was created
+* `[2]` `table` = table of spawned entities (i.e. result of `Spawn` function)
+* `[3]` `table` = table of network identifiers for each created body and vehicle
+
+***
+
+## PlayerModelChanged
+Calls when player has changed their model using TDMP's menu.
+* `[1]` `string` = SteamID of player who changed model
+* `[2]` `table` = model info
+
+***
+
+## WeatherChanged
+Calls when player has changed weather using TDMP menu
+* `[1]` `string` = new weather, can be one of these: `sunset`, `sunny`, `night`, `sunrise`, `foggy`, `rain`, `rainynight`, `snowy`, `snowynight`
+* `[2]` `string` = steamid of player who changed the weather. Serverside only
