@@ -28,3 +28,32 @@ Can be one of these: `Ballistics.Type.Bullet`, `Ballistics.Type.Laser`, `Ballist
 * `number` `Gravity`(optional) - Gravity of the projectile (-1 for example would drag projectile to the ground)
 * `bool` `HitPlayerAndContinue`(optional) - if true, projectile won't be removed after it hit a player. Otherwise, once projectile hit a player, it would be removed
 * `number` `Impulse` (optional) - How much impulse to apply to the hitten body? Default `0`
+
+***
+
+## Ballistics:RejectPlayerEntities
+```lua
+Ballistics:RejectPlayerEntities()
+```
+Rejects all player entities (except ragdoll) from raycasting. Example from drawing players nicks:
+```lua
+function draw()
+	if not GetBool("savegame.mod.tdmp.disableplayernicks") and not GetBool("tdmp.forcedisablenicks") then
+		local cam = GetPlayerCameraTransform()
+		local dir = GetAimDirection(cam)
+
+		Ballistics:RejectPlayerEntities() -- so it won't hit player's tool's body or player model and would normally raycast player
+		local ply = TDMP_RaycastPlayer(cam.pos, dir, false, 3)
+
+		if ply then
+			UiPush()
+				UiAlign("center middle")
+				UiTranslate(UiCenter(), UiMiddle() + 18)
+				
+				UiFont("bold.ttf", 18)
+				UiText(ply.nick)
+			UiPop()
+		end
+	end
+end
+```
