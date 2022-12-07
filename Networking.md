@@ -21,7 +21,7 @@ Callback function has only one argument and it's a custom string which was passe
 Example:
 ```lua
 TDMP_RegisterEvent("PlayerClickedX", function(data, sender)
-	local steamId = sender or data -- 
+	local steamId = sender or data -- "sender" is serverside only, but server sends player's steamid in "data" argument
 	DebugPrint(steamId .. " has clicked X on keyboard!")
 
 	--[[-------------------------------------------------------------------------
@@ -125,8 +125,8 @@ TDMP_ClientStartEvent("PlayerClickedX", {
 If you sent a table, it would be packed into a JSON string, which you'll need to convert back to table. To do that, just use `json.decode`.
 Example:
 ```lua
-TDMP_RegisterEvent("GunShot", function(jsonData)
+TDMP_RegisterEvent("GunShot", function(jsonData, steamId)
 	local data = json.decode(jsonData)
 
-	-- And then use `data` as table which you sent
+	-- And then use `data` as a table which you sent
 ```
