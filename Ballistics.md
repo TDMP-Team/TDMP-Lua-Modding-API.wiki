@@ -10,7 +10,8 @@ TDMP ballistics has only one function, which is called `Ballistics:Shoot`
 Ballistics:Shoot(table projectileData)
 ```
 1. `table` data - Table of projectile's settings which contains:
-* `enum` `Type` - Type of the projectile. Can be `Ballistics.Type.Bullet`, `Ballistics.Type.Laser` or `Ballistics.Type.Rocket`
+* `enum` `Type` - Type of the projectile.
+Can be one of these: `Ballistics.Type.Bullet`, `Ballistics.Type.Laser`, `Ballistics.Type.Rocket`, `Ballistics.Type.Buckshot` or `Ballistics.Type.Melee`
 * `string` `Owner` - Owner of the projectile, aka the guy who shot it
 * `Vector` `Pos` - Position where shoot from
 * `Vector` `Dir` - Direction where shoot at (Normalised vector)
