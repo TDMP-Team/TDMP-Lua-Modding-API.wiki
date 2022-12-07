@@ -6,22 +6,24 @@ To get all connected players, you can use `TDMP_GetPlayers()`, it will return ta
 `key = description`
 * `string` steamId = SteamID of a player
 * `string` nick = Cached nickname of a player
-* `int` id = Player's id in TDMP's players table. It's used in TDMP Player API  like `TDMP_GetPlayerTransform`
+* `number` id = Player's id in TDMP's players table. It's used in TDMP Player API like `TDMP_GetPlayerTransform`
 * `float` hp = Current player's hp
+* `float` health = Same as above
 * `string` heldItem = Current active tool
-* `int` veh = if player is driving vehicle, it would push vehicle's handle. Otherwise it's `nil`
-* `int` body = handle of player's body, if it exists. Otherwise it's `nil`
+* `number` veh = Currently driven vehicle (if any)
+* `number` grabbed = Currently grabbed body (if any)
 
 ***
 
 # Functions
+These function used internally in `Player` metatable. If you want to make your life better, then use `Player` metatable instead, but if you want to get something faster and not willing to create new metatable, then feel free to use these functions
 
 ## TDMP_GetPlayer
 ```lua
-TDMP_GetPlayer(int playerId)
+TDMP_GetPlayer(number playerId)
 ```
 Returns player's structure of certain player
-1. `int` playerId - Player's id in TDMP's players table
+1. `number` playerId - Player's id in TDMP's players table
 
 ***
 
@@ -35,47 +37,61 @@ Returns table of currently connected players.
 
 ## TDMP_GetPlayerTransform
 ```lua
-TDMP_GetPlayerTransform(int playerId)
+TDMP_GetPlayerTransform(number playerId)
 ```
 Returns player's transform
-1. `int` playerId - Player's id in TDMP's players table
+1. `number` playerId - Player's id in TDMP's players table
 
 ***
 
 ## TDMP_GetPlayerCameraTransform
 ```lua
-TDMP_GetPlayerCameraTransform(int playerId)
+TDMP_GetPlayerCameraTransform(number playerId)
 ```
 Returns player's camera transform
-1. `int` playerId - Player's id in TDMP's players table
+1. `number` playerId - Player's id in TDMP's players table
+
+***
+
+## TDMP_GetPlayerToolTransform
+```lua
+TDMP_GetPlayerToolTransform(number playerId)
+```
+Returns player's local tool transform. Note that it doesn't count overrided tool transform
+1. `number` playerId - Player's id in TDMP's players table
 
 ***
 
 ## TDMP_IsMe
 ```lua
-TDMP_IsMe(playerId)
+TDMP_IsMe(number playerId)
 ```
 Returns whether or not given player is local player
-1. `int` playerId - Player's id in TDMP's players table
+1. `number` playerId - Player's id in TDMP's players table
 
 ***
 
-## TDMP_GetPlayerBodyEnabled
+## TDMP_IsPlayerInputDown
 ```lua
-TDMP_GetPlayerBodyEnabled(int playerId)
+TDMP_IsPlayerInputDown(number playerId, number buttonId)
 ```
-Returns whether or not player's body is enabled
-1. `int` playerId - Player's id in TDMP's players table
-
-***
-
-## TDMP_SetPlayerBodyEnabled
+Returns whether or not player pressing given button
+1. `number` playerId - Player's id in TDMP's players table
+2. `number` buttonId - ID of a button which we need to check. You can include `tdmp/tools.lua` and use `TDMP.Input` enum or pass the number itself:
 ```lua
-TDMP_SetPlayerBodyEnabled(int playerId, bool enabled)
+TDMP.Input.mouse1 -- 0
+TDMP.Input.lmb -- 0
+TDMP.Input.mouse2 -- 1
+TDMP.Input.rmb -- 1
+TDMP.Input.w -- 2
+TDMP.Input.a -- 3
+TDMP.Input.s -- 4
+TDMP.Input.d -- 5
+TDMP.Input.jump -- 6
+TDMP.Input.space -- 6
+TDMP.Input.crouch -- 7
+TDMP.Input.ctrl-- 7
 ```
-Sets player's body as enabled or disabled. Basicly, it just removes player body if it's not enabled. Useful if you want to make your own playerbody
-1. `int` playerId - Player's id in TDMP's players table
-2. `bool` enabled - if false, then removes player's body and never creates it
 
 ***
  
@@ -88,7 +104,7 @@ You can use `Player` metatable for better experience with Player API. To start u
 
 ### Player
 ```lua
-Player(int playerId | string steamId | table playerStructure)
+Player(number playerId | string steamId | table playerStructure)
 ```
 Creates metatable of given player. In argument can be passed player's ID in TDMP table **or** player's steamId **or** player's structure table.
 
@@ -217,7 +233,7 @@ Returns current active tool of this player
 ```lua
 Player:GetToolTransform()
 ```
-Returns transform of player's active tool
+Returns local transform of player's active tool
 
 ***
 
@@ -226,3 +242,13 @@ Returns transform of player's active tool
 Player:GetToolBody()
 ```
 Returns handle of player's active tool's model (if tool exists)
+
+***
+
+### Player:IsInputDown
+```lua
+Player:IsInputDown(number buttonId | string buttonName)
+```
+Returns whether or not player is pressing given button
+* `number` buttonId - ID of a button which you need to check, look in `TDMP_IsPlayerInputDown` to see what IDs you should pass.
+* OR `string` buttonName - Name of the button which you need to check, look in `TDMP_IsPlayerInputDown` to see what strings you should pass. Keep it lower case
