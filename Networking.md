@@ -213,6 +213,14 @@ Returns networkId of registered vehicle on serverside, which you should send to 
 
 ***
 
+## TDMP_GetVehicleByNetworkId
+```lua
+TDMP_GetVehicleByNetworkId(number networkId)
+```
+Returns vehicle handle at registered networkId.
+
+***
+
 ## TDMP_RegisterNetworkShape
 ```lua
 TDMP_RegisterNetworkShape(number shapeHandle, number networkId[optional])
@@ -283,6 +291,14 @@ function tick()
 	-- ...
 end
 ```
+
+***
+
+## TDMP_GetShapeByNetworkId
+```lua
+TDMP_GetShapeByNetworkId(number networkId)
+```
+Returns shape handle at registered networkId. You can find example of usage above.
 
 ***
 
