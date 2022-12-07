@@ -1,6 +1,6 @@
 # Getting started
 
-If your mod requires TDMP support (For example, your mod is a weapon), you must network all stuff which need to be happened on all clients
+If your mod requires TDMP support (For example, your mod is a weapon, or you spawn something really important what must be synced by TDMP), you must network all stuff which need to be happened on all clients
 In case with guns it would be only the moment when player shoots.
 To start work with networking you need to include networking file
 ```lua
@@ -87,6 +87,200 @@ function init()
 		DontPack = true, -- We're sending empty string so no need to pack it or do anything with it
 		Data = ""
 	})
+end
+```
+
+***
+
+## TDMP_Spawn
+```lua
+TDMP_Spawn(string xml, Transform transform, bool allowStatic[optional], bool jointExisting[optional])
+```
+Spawns entity from xml file globally for all clients. This function is serverside only. Uses same parameters as game's `Spawn` function https://teardowngame.com/modding/api.html#Spawn . Do **not** use this function for spawning small/not significant entities (such as bullet shells) since it would overflow networking with useless objects
+1. `string` xml - File name or xml string. **Limited to 1024 characters!**
+2. `transform` Transform - Spawn transform
+3. `bool` allowStatic - Allow spawning static shapes and bodies (default false)
+4. `bool` jointExisting - Allow joints to connect to existing scene geometry (default false)
+
+
+***
+# Internal networking functions
+Next functions used by TDMP for syncing placeable tools and spawning. Those functions may be hard for understanding, but also you probably won't need to use them at all (only in very specific cases such as placeable tools)
+***
+
+## TDMP_RegisterNetworkBody
+```lua
+TDMP_RegisterNetworkBody(number bodyHandle, number networkId[optional])
+```
+Registers given body to TDMP's sync list.
+1. `number` bodyHandle - handle id of a body which we need to register
+2. `number` networkId[optional] - networkId of the body which identifies that body on all clients. Should be used only clientside
+Returns networkId of registered body on serverside, which you should send to all other clients. Example from pipebomb.lua:
+
+```lua
+TDMP_RegisterEvent("ThrowPipebomb", function(jsonData, steamid)
+	local data = json.decode(jsonData)
+
+	local body = Spawn("MOD/vox/pipe.xml", data[1], false, true)[1]
+
+	SetBodyTransform(body, data[1])
+	SetBodyVelocity(body, TransformToParentVec(GetBodyTransform(body), vel))
+
+	local seed = TDMP_IsServer() and TDMP_FixedTime() or data[4]
+
+	-- sets random seed to shared one so for every client it will apply same random velocity
+	math.randomseed(seed)
+	SetBodyAngularVelocity(body, Vec(math.random(-10,10), math.random(-10,10), math.random(-10,10)))
+	math.randomseed(TDMP_FixedTime()) -- and then set back to normal seed
+
+	local shape = GetBodyShapes(body)[1]
+	SetTag(shape, "owner", steamid or data[3])
+	SetTag(shape, "bomb", "1.5")
+	SetTag(shape, "bombstrength", 1 + data[2] / 50)
+
+	PlaySound(throwBomb[math.random(1, #throwBomb)], data[1].pos)
+
+	-- Registering created pipebomb to TDMP's sync list so it would be synced for all clients
+	local netId = TDMP_RegisterNetworkBody(body, data[5])
+
+	if not TDMP_IsServer() then return end
+	data[3] = steamid
+	data[4] = seed
+	data[5] = netId -- and then sending that networkId to all clients
+
+	TDMP_ServerStartEvent("ThrowPipebomb", {
+		Receiver = TDMP.Enums.Receiver.ClientsOnly, -- We've received that event already so we need to broadcast it only to clients, not again to ourself
+		Reliable = true,
+
+		DontPack = false,
+		Data = data
+	})
+end)
+```
+
+***
+
+## TDMP_GetBodyByNetworkId
+```lua
+TDMP_GetBodyByNetworkId(number networkId)
+```
+Returns body handle at registered networkId.
+1. `number` bodyHandle - handle id of a body which was registered at given networkId.
+```lua
+-- Example from booster.lua
+function init()
+	-- ...
+	TDMP_RegisterEvent("PlaceBooster", function(jsonData, steamid)
+		local data = json.decode(jsonData)
+
+		local parent = TDMP_GetBodyByNetworkId(data[2])
+
+		local ents = Spawn("MOD/vox/booster.xml", data[1], false, true)
+		-- ...
+	end)
+end
+
+function tick()
+	-- ...
+	local cast, dist, normal, shape = QueryRaycast(cam.pos, dir, 20)
+	if cast then
+		-- ...
+		local body = GetShapeBody(shape)
+		local netId = TDMP_GetBodyNetworkId(body)
+
+		-- if raycasted body is synced by TDMP then we can place booster on it
+		if netId then
+			TDMP_ClientStartEvent("PlaceBooster", {
+				Reliable = true,
+
+				Data = {t, netId, GetBodyTransform(body)}
+			})
+		end
+	end
+end
+```
+
+***
+
+## TDMP_RegisterNetworkVehicle
+```lua
+TDMP_RegisterNetworkVehicle(number vehicleHandle, number networkId[optional])
+```
+Exact the same as `TDMP_RegisterNetworkBody`, but registers given vehicle to TDMP's sync list and makes it possible to other players drive it
+1. `number` vehicleHandle - handle id of a vehicle which we need to register
+2. `number` networkId[optional] - networkId of the vehicle which identifies that vehicle on all clients. Should be used only clientside
+Returns networkId of registered vehicle on serverside, which you should send to all other clients.
+
+***
+
+## TDMP_RegisterNetworkShape
+```lua
+TDMP_RegisterNetworkShape(number shapeHandle, number networkId[optional])
+```
+Registers given shape to **mod's local** sync list.
+1. `number` shapeHandle - handle id of a shape which we need to register
+2. `number` networkId[optional] - networkId of the shape which identifies that shape on all clients. Should be used only clientside
+Returns networkId of registered shape on serverside, which you should send to all other clients. Example from booster.lua:
+```lua
+function init()
+	-- ...
+	TDMP_RegisterEvent("PlaceBooster", function(jsonData, steamid)
+		local data = json.decode(jsonData)
+
+		local parent = TDMP_GetBodyByNetworkId(data[2])
+
+		local ents = Spawn("MOD/vox/booster.xml", data[1], false, true)
+		local shape = ents[2]
+		SetTag(shape, "owner", steamid or data[4])
+		SetTag(shape, "interact", "Ignite")
+		SetTag(shape, "tdmpbooster")
+
+		if parent and parent ~= 0 then
+			local lTransform = TransformToLocalTransform(data[3], GetShapeWorldTransform(shape))
+
+			TDMP_SetShapeParent(shape, parent, lTransform)
+		else
+			TDMP_SetShapeParent(shape, 1)
+		end
+
+		-- registering booster as a network shape so we can easily activate it
+		local networkId = TDMP_RegisterNetworkShape(shape, data[5])
+
+		PlaySound(placeBooster[math.random(1, #placeBooster)], data[1].pos)
+
+		if not TDMP_IsServer() then return end
+		data[4] = steamid
+		data[5] = networkId
+
+		TDMP_ServerStartEvent("PlaceBooster", {
+			Receiver = TDMP.Enums.Receiver.ClientsOnly, -- We've received that event already so we need to broadcast it only to clients, not again to ourself
+			Reliable = true,
+
+			DontPack = false,
+			Data = data
+		})
+	end)
+end
+
+function tick()
+	-- ...
+	local interactShape = GetPlayerInteractShape()
+
+	if HasTag(interactShape, "tdmpbooster") then
+		if InputPressed("interact") then
+			local networkId = TDMP_GetShapeNetworkId(interactShape) -- gets network id of current interact shape (booster which we can activate)
+
+			-- and if it's valid and networked then activate it
+			if networkId then
+				TDMP_ClientStartEvent("ActivateBooster", {
+					Reliable = true,
+
+					DontPack = true,
+					Data = networkId
+				})
+			end
+		end
+	-- ...
 end
 ```
 
