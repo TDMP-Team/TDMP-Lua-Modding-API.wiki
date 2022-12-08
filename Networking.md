@@ -202,6 +202,15 @@ end
 
 ***
 
+## TDMP_GetBodyNetworkId
+```lua
+TDMP_GetBodyNetworkId(number bodyHandleId)
+```
+Returns registered network id of given body. If body isn't registered in TDMP then returns `nil`
+1. `number` networkId - Network identifier of given body.
+
+***
+
 ## TDMP_RegisterNetworkVehicle
 ```lua
 TDMP_RegisterNetworkVehicle(number vehicleHandle, number networkId[optional])
@@ -218,6 +227,15 @@ Returns networkId of registered vehicle on serverside, which you should send to 
 TDMP_GetVehicleByNetworkId(number networkId)
 ```
 Returns vehicle handle at registered networkId.
+
+***
+
+## TDMP_GetVehicleNetworkId
+```lua
+TDMP_GetVehicleNetworkId(number vehicleHandleId)
+```
+Returns registered network id of given vehicle. If vehicle isn't registered in TDMP then returns `nil`
+1. `number` networkId - Network identifier of given vehicle.
 
 ***
 
