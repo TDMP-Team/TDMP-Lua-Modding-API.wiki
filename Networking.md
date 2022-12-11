@@ -96,11 +96,12 @@ end
 ```lua
 TDMP_Spawn(string hookUniqueName, string xml, Transform transform, bool allowStatic[optional], bool jointExisting[optional])
 ```
-Spawns entity from xml file globally for all clients. This function is serverside only. Uses same parameters as game's `Spawn` function https://teardowngame.com/modding/api.html#Spawn but also takes **unique** hook name as first argument, see below for more details. Do **not** use this function for spawning small/not significant entities (such as bullet shells) since it would overflow networking with useless objects
-1. `string` xml - File name or xml string. **Limited to 1024 characters!**
-2. `transform` Transform - Spawn transform
-3. `bool` allowStatic - Allow spawning static shapes and bodies (default false)
-4. `bool` jointExisting - Allow joints to connect to existing scene geometry (default false)
+Spawns entity from xml file globally for all clients. This function is serverside only. Uses same parameters as game's `Spawn` function https://teardowngame.com/modding/api.html#Spawn but also takes **unique** hook name as first argument, see example for more details. Do **not** use this function for spawning small/not significant entities (such as bullet shells) since it would overflow networking with useless objects
+1. `string` hookUniqueName - **Unique** hook name which would be used for spawning. See example for more information
+2. `string` xml - File name or xml string. **Limited to 1024 characters!**
+3. `transform` Transform - Spawn transform
+4. `bool` allowStatic - Allow spawning static shapes and bodies (default false)
+5. `bool` jointExisting - Allow joints to connect to existing scene geometry (default false)
 Example:
 ```lua
 #include "tdmp/networking.lua"
