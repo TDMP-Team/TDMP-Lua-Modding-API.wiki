@@ -94,14 +94,26 @@ end
 
 ## TDMP_Spawn
 ```lua
-TDMP_Spawn(string xml, Transform transform, bool allowStatic[optional], bool jointExisting[optional])
+TDMP_Spawn(string hookUniqueName, string xml, Transform transform, bool allowStatic[optional], bool jointExisting[optional])
 ```
-Spawns entity from xml file globally for all clients. This function is serverside only. Uses same parameters as game's `Spawn` function https://teardowngame.com/modding/api.html#Spawn . Do **not** use this function for spawning small/not significant entities (such as bullet shells) since it would overflow networking with useless objects
+Spawns entity from xml file globally for all clients. This function is serverside only. Uses same parameters as game's `Spawn` function https://teardowngame.com/modding/api.html#Spawn but also takes **unique** hook name as first argument, see below for more details. Do **not** use this function for spawning small/not significant entities (such as bullet shells) since it would overflow networking with useless objects
 1. `string` xml - File name or xml string. **Limited to 1024 characters!**
 2. `transform` Transform - Spawn transform
 3. `bool` allowStatic - Allow spawning static shapes and bodies (default false)
 4. `bool` jointExisting - Allow joints to connect to existing scene geometry (default false)
+Example:
+```lua
+#include "tdmp/networking.lua"
+#include "tdmp/hooks.lua"
 
+Hook_AddListener("AnyUniqueHookName", "Spawn", TDMP_ReceiveSpawn) -- you MUST add this listener to make spawning working. Note that instead of "AnyUniqueHookName" you need to set any another UNIQUE hook name, it should be unique globally because any mod can override hook with same hook name
+
+function tick(dt)
+	if InputPressed("x") then
+		local ents = TDMP_Spawn("AnyUniqueHookName", "something_cool.xml", GetPlayerCameraTransform())
+	end
+end
+```
 
 ***
 # Internal networking functions
