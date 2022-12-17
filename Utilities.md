@@ -98,3 +98,22 @@ If hit a player it returns:
 2. `Vector` hitSphere - player's sphere which was hit
 3. `number` distance - distance from hit pos
 4. `string` hitPart - Which part of body was hit: `Head`, `Body` or `Legs`
+
+***
+
+## TDMP_FixedTime
+```lua
+TDMP_FixedTime()
+```
+Returns current real time, not scaled by current timestep/fps. Mostly used internally, but also can be used for getting current date, as for example.
+
+***
+
+## TDMP_SetShapeParent (Internal)
+```lua
+TDMP_SetShapeParent(number childShape, number parentBody, Transform localTransform)
+```
+Parents shape to the body. Used by default tools and buggy with physics
+1. `number` childShape - shape handle which we want to parent to something
+2. `number` parentBody - body handle which we want to be "parented" to
+3. `Transform` localTransform - Optional. Position of the shape in body's local transform
