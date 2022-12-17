@@ -8,6 +8,14 @@ To start work with networking you need to include networking file
 ```
 ***
 
+## TDMP_IsServer
+```lua
+TDMP_IsServer()
+```
+Returns whether or not we're the server(host).
+
+***
+
 ## TDMP_RegisterEvent
 ```lua
 TDMP_RegisterEvent(string networkEventName, function callback)
@@ -96,7 +104,7 @@ end
 ```lua
 TDMP_Spawn(string hookUniqueName, string xml, Transform transform, bool allowStatic[optional], bool jointExisting[optional])
 ```
-Spawns entity from xml file globally for all clients. This function is serverside only. Uses same parameters as game's `Spawn` function https://teardowngame.com/modding/api.html#Spawn but also takes **unique** hook name as first argument, see example for more details. Do **not** use this function for spawning small/not significant entities (such as bullet shells) since it would overflow networking with useless objects
+Spawns entity from xml file globally for all clients. This function is serverside only. Uses same parameters as game's `Spawn` function https://teardowngame.com/modding/api.html#Spawn but also takes **unique** hook name as first argument, see example for more details. Do **not** use this function for spawning small/not significant entities (such as bullet shells) since it would overflow networking with useless objects. This function also not adding bodies/vehicles with `tdmpIgnore` tag to networking list (i.e. these entities won't be synced).
 1. `string` hookUniqueName - **Unique** hook name which would be used for spawning. See example for more information
 2. `string` xml - File name or xml string. **Limited to 1024 characters!**
 3. `transform` Transform - Spawn transform
