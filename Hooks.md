@@ -1,4 +1,4 @@
-TDMP Hooks are made for "talking" between different Teardown mods, since all of them are placed in their own environment. Some of hooks also being called by TDMP itself.
+TDMP Hooks are made for "talking" between different Teardown mods, since all of them are placed in their own environment, and they may return string value. Some of hooks also being called by TDMP itself.
 In short words: Calls callback function in all existing mods, if they've registered one
 
 # How to use hooks
@@ -14,7 +14,7 @@ You should include file from modding API, to make it easier to work with
 ```lua
 Hook_AddListener(string eventName, string id, function callback)
 ```
-Adds a new listener to the `eventName` event. **Note** that listener *should* be added outside any functions for better modding support. You still can add your listener inside of `init` function if you really want to.
+Adds a new listener to the `eventName` event. **Note** that listener *should* be added outside any functions for better modding support. You still can add your listener inside of `init` function if you really want to. If you'll return a string value, then `Hook_Run` would return it as well. See `Hook_Run` example for more info.
 1. `string` eventName - The event which you want to listen to
 2. `string` id - Unique name of your hook. You can override any registered listeners with the same names.
 3. `function` callback(string jsonData) - function to be called when event runs
@@ -35,19 +35,30 @@ end)
 ```lua
 Hook_Run(string eventName, table hookData[optional], bool noPack[optional])
 ```
-Runs all registered hooks to `eventName` 
+Runs all registered hooks to `eventName`. If any called hook returned string value, then it `Hook_Run` would return it too. See example for more sense
 1. `string` eventName - The event to call hooks for
 2. `table` hookData[optional] - Any custom data to be passed to the hooks. **NOTE**: It would be packed as json if `noPack` is `false` or `nil`
 3. `bool` noPack[optional] - If `true`, `hookData` won't be packed as json, instead, it would be passed just as regular string
 
 Example:
 ```lua
--- Runs our custom event called "MyXbuttonWasPressed!" when local player pressed X key
+-- Runs our custom event called "MyXbuttonWasPressed!" when local player pressed X key, pushing our local steamid, and prints out a returned value, if there's any
 function tick()
 	if InputPressed("x") then
-		Hook_Run("MyXbuttonWasPressed!")
+		local foo = Hook_Run("MyXbuttonWasPressed!", TDMP_LocalSteamID, true)
+
+		if foo then
+			DebugPrint("Our hook returned: " .. foo")
+		end
 	end
 end
+
+-- Example of other mod dealing with that hook
+Hook_AddListener("MyXbuttonWasPressed", "someUniqueName", function(someValue)
+	DebugPrint("Hook was called! Passed value is: " .. someValue)
+
+	return tostring(math.random(1,100))
+end)
 ```
 
 ***
