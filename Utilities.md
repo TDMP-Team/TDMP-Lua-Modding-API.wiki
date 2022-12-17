@@ -48,6 +48,42 @@ Overrides current tool's location, player model's hands would automatically foll
 
 ***
 
+## TDMP_AddToolModel
+```lua
+TDMP_AddToolModel(string uniqueToolId, table data)
+```
+Adds custom model for a tool which would be used by player models. **Must be called inside of init() function**
+1. `string` uniqueToolId - Unique ID of the tool which you're adding model for (i.e. first argument from game's `RegisterTool` function)
+2. `table` data - Data(config) of the model. See example for more info.
+```lua
+-- Example with AK-12 mod
+#include "tdmp/utilities.lua"
+
+function init()
+	-- ...
+	RegisterTool("ak12", "AK-"..ammotext, "MOD/vox/ak12.vox", 3)
+
+	if TDMP_LocalSteamID then -- Checking if TDMP is launched
+		TDMP_AddToolModel("ak12", {
+			-- Here I made vox model just for player model so it wont contain any additional shapes.
+			-- I made it only for easier example, you can keep using your vox model if you want to.
+
+			-- Changing position of the vox inside the xml if for moving weapon model to real origin of the tool. This is depends on how your model is set up in MagicaVoxel.
+			xml = '<body><vox pos="-0.1 0.55 0.4" file="MOD/vox/ak12_world.vox" scale="0.25"/></body>',
+			offset = Vec(.1, -0.8, -.5), -- Moving tool position itself (i.e. where hands reach to), including tool body too
+
+			leftHandTarget = Vec(0,0,.3), -- Optional. Changes position of left hand locally to tool's body transform. (NOT AVAILABLE IN EARLY ACCESS)
+			leftElbowBias = Transform(Vec(.5, 1, .3)), -- Optional. Sets target which left elbow will try to reach to. Set it to nil or remove entire field to keep it as default value
+			rightElbowBias = Transform(Vec(-.5, 1, .3)), -- Optional. Sets target which right elbow will try to reach to. Set it to nil or remove entire field to keep it as default value
+			useBothHands = true, -- If true, then both hands are reaching to tool's position, if false, then only right hand would be used
+		})
+	end
+	-- ...
+end
+```
+
+***
+
 ## TDMP_RaycastPlayer
 ```lua
 TDMP_RaycastPlayer(Vector origin, Vector direction, bool raycastLocalPlayer, number maxDist)
