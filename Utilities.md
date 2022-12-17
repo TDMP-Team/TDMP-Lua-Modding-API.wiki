@@ -113,7 +113,7 @@ Returns current real time, not scaled by current timestep/fps. Mostly used inter
 ```lua
 TDMP_SetShapeParent(number childShape, number parentBody, Transform localTransform)
 ```
-Internal and not recommended for a use. Parents shape to the body. Used by default tools and buggy with physics
+Used internally and not recommended for a use. Parents shape to the body. Used by default tools and buggy with physics
 1. `number` childShape - shape handle which we want to parent to something
 2. `number` parentBody - body handle which we want to be "parented" to
 3. `Transform` localTransform - Optional. Position of the shape in body's local transform
