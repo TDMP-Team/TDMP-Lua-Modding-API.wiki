@@ -15,6 +15,25 @@ To get all connected players, you can use `TDMP_GetPlayers()`, it will return ta
 
 ***
 
+# Globals
+These globals are stored values in a Lua environment. Make sure that you're not overriding them because in other way you won't be able to get back the original value.
+
+## TDMP_LocalSteamID
+```lua
+string TDMP_LocalSteamID
+```
+String containing SteamID of a local player
+
+***
+
+## TDMP_MaxPlayers
+```lua
+number TDMP_MaxPlayers
+```
+Number representing maximum amount of player on the server. Currently equals to 6
+
+***
+
 # Functions
 These function used internally in `Player` metatable. If you want to make your life better, then use `Player` metatable instead, but if you want to get something faster and not willing to create new metatable, then feel free to use these functions
 
