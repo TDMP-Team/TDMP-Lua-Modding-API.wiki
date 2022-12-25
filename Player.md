@@ -113,6 +113,16 @@ TDMP.Input.ctrl-- 7
 ```
 
 ***
+
+## TDMP_IsPlayerInputPressed
+```lua
+TDMP_IsPlayerInputPressed(number playerId, number buttonId)
+```
+Returns whether or not player pressed the given button. **Currently works only with `interact` key**
+1. `number` playerId - Player's id in TDMP's players table
+2. `number` buttonId - ID of a button which we need to check. You can see buttons in `TDMP_IsPlayerInputDown` abive
+
+***
  
 # Player Metatable
 You can use `Player` metatable for better experience with Player API. To start using it, include this file:
@@ -271,3 +281,21 @@ Player:IsInputDown(number buttonId | string buttonName)
 Returns whether or not player is pressing given button
 * `number` buttonId - ID of a button which you need to check, look in `TDMP_IsPlayerInputDown` to see what IDs you should pass.
 * OR `string` buttonName - Name of the button which you need to check, look in `TDMP_IsPlayerInputDown` to see what strings you should pass. Keep it lower case
+
+***
+
+### Player:IsInputPressed
+```lua
+Player:IsInputPressed(number buttonId | string buttonName)
+```
+Returns whether or not player have pressed given button. **Currently works only with `interact` key**
+* `number` buttonId - ID of a button which you need to check, look in `TDMP_IsPlayerInputDown` to see what IDs you should pass.
+* OR `string` buttonName - Name of the button which you need to check, look in `TDMP_IsPlayerInputDown` to see what strings you should pass. Keep it lower case
+
+***
+
+### Player:GetInteractShape
+```lua
+Player:GetInteractShape()
+```
+Returns shape handle which player can interact with, same as https://teardowngame.com/modding/api.html#GetPlayerInteractShape
