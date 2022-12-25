@@ -264,7 +264,7 @@ Returns registered network id of given vehicle. If vehicle isn't registered in T
 ```lua
 TDMP_RegisterNetworkShape(number shapeHandle, number networkId[optional])
 ```
-Registers given shape to **mod's local** sync list.
+Registers given shape to TDMP's sync list.
 1. `number` shapeHandle - handle id of a shape which we need to register
 2. `number` networkId[optional] - networkId of the shape which identifies that shape on all clients. Should be used only clientside
 Returns networkId of registered shape on serverside, which you should send to all other clients. Example from booster.lua:
