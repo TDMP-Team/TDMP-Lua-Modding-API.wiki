@@ -144,6 +144,3 @@ for i, v in ipairs(plys) do
 end
 if interactShape and interactShape == ourButton then ...
 ```
-1. `number` childShape - shape handle which we want to parent to something
-2. `number` parentBody - body handle which we want to be "parented" to
-3. `Transform` localTransform - Optional. Position of the shape in body's local transform
