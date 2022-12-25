@@ -117,3 +117,33 @@ Used internally and not recommended for a use. Parents shape to the body. Used b
 1. `number` childShape - shape handle which we want to parent to something
 2. `number` parentBody - body handle which we want to be "parented" to
 3. `Transform` localTransform - Optional. Position of the shape in body's local transform
+
+***
+
+## TDMP_AnyPlayerInteractShape
+```lua
+TDMP_AnyPlayerInteractShape()
+```
+Returns shape handle if any player on the level pressed "interact" button on interactable shape. Equal to this in vanilla game:
+```lua
+local interactShape = GetPlayerInteractShape() ~= 0 and InputPressed("interact")
+if interactShape and interactShape == ourButton then ...
+```
+and equal to this in TDMP (what is actually TDMP is doing when calling that function):
+```lua
+local plys = TDMP_GetPlayers()
+local interactShape
+for i, v in ipairs(plys) do
+	local ply = Player(v.steamId)
+
+	local shape = ply:GetInteractShape()
+	if ply:IsInputPressed("interact") and shape then
+		interactShape = shape
+		break
+	end
+end
+if interactShape and interactShape == ourButton then ...
+```
+1. `number` childShape - shape handle which we want to parent to something
+2. `number` parentBody - body handle which we want to be "parented" to
+3. `Transform` localTransform - Optional. Position of the shape in body's local transform
