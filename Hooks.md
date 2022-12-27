@@ -130,6 +130,11 @@ Calls when player has disconnected. Pushes player's steamid as a string
 
 ***
 
+## PlayerConnected
+Calls when player has connected. Pushes player's steamid as a string
+
+***
+
 ## PlayerBodyCreated
 Calls each time when player's body was created.
 * `[1]` `string` = SteamID of player who's body was created
