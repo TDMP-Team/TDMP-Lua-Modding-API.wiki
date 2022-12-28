@@ -48,7 +48,7 @@ function tick()
 		local foo = Hook_Run("MyXbuttonWasPressed!", TDMP_LocalSteamID, true)
 
 		if foo then
-			DebugPrint("Our hook returned: " .. foo")
+			DebugPrint("Our hook returned: " .. foo)
 		end
 	end
 end
