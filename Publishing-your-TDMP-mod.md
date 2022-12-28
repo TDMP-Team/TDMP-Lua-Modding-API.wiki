@@ -37,3 +37,5 @@ tags = Tool
 # Publishing your mod to the Steam Workshop
 Publishing a TDMP mod is no different than the standard process for Teardown mods.
 In Teardown's Mod Manager (accessed via the Main Menu), select your mod and click the "Publish" button.
+![Publish button demonstration](https://user-images.githubusercontent.com/25854043/209867407-d9754911-180f-485f-96bd-9fa244ec116c.png)
+
