@@ -108,7 +108,7 @@ Ragdoll using exact the same XML except it uses `playerCorpse` tag instead of `p
 	</group>
 </prefab>
 ```
-# Adding model to the models list
+## Adding model to the models list
 To add your model to the model list, you **have** to add these XML files in `spawn.txt` in `TDMP Models` category. Do **not** add it to any another category, it must be exact the same name so TDMP can automatically find your model and add it to the models list. Our example mod's `spawn.txt` would look like this:
 ```
 stig.xml : TDMP Models/Stig
