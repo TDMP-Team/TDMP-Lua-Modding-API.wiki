@@ -12,7 +12,7 @@ Ballistics:Shoot(table projectileData)
 1. `table` data - Table of projectile's settings which contains:
 * `enum` `Type` - Type of the projectile.
 Can be one of these: `Ballistics.Type.Bullet`, `Ballistics.Type.Laser`, `Ballistics.Type.Rocket`, `Ballistics.Type.Buckshot` or `Ballistics.Type.Melee`
-* `string` `Owner` - Owner of the projectile, aka the guy who shot it
+* `string` `Owner` - Owner of the projectile, aka the player who shot it. This must be the player's Steam ID.
 * `Vector` `Pos` - Position where shoot from
 * `Vector` `Dir` - Direction where shoot at (Normalised vector)
 * `Vector` `Vel` - Velocity of the projectile (Vector)
