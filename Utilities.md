@@ -120,9 +120,9 @@ Used internally and not recommended for a use. Parents shape to the body. Used b
 
 ***
 
-## TDMP_AnyPlayerInteractShape
+## TDMP_AnyPlayerInteractWithShape
 ```lua
-TDMP_AnyPlayerInteractShape()
+TDMP_AnyPlayerInteractWithShape()
 ```
 Returns shape handle if any player on the level pressed "interact" button on interactable shape. Equal to this in vanilla game:
 ```lua
