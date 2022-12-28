@@ -4,7 +4,7 @@ TDMP provides Player API, where you can get all player, get their nicks, positio
 To get all connected players, you can use `TDMP_GetPlayers()`, it will return table of Player Structures, which you can find below<br>
 ## Player Structure
 `key = description`
-* `string` steamId = SteamID of a player
+* `string` steamId = SteamID64 of a player
 * `string` nick = Cached nickname of a player
 * `number` id = Player's id in TDMP's players table. It's used in TDMP Player API like `TDMP_GetPlayerTransform`
 * `float` hp = Current player's hp
