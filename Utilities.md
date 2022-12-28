@@ -1,5 +1,5 @@
 # Getting started
-TDMP brings some helper functions or function for modding TDMP itself, to acces them include this file:
+TDMP brings some helper functions or function for modding TDMP itself, to access them include this file:
 ```lua
 #include "tdmp/utilities.lua"
 ```
