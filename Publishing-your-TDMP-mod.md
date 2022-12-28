@@ -34,4 +34,6 @@ tags = Tool
 # Tool     - Mod adds a custom weapon or other tool
 ```
 
-You then publish your mod like any other Teardown mod to the Steam Workshop.
+# Publishing your mod to the Steam Workshop
+Publishing a TDMP mod is no different than the standard process for Teardown mods.
+In Teardown's Mod Manager (accessed via the Main Menu), select your mod and click the "Publish" button.
