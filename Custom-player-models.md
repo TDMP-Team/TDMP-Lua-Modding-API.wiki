@@ -6,7 +6,7 @@ Adding custom player models is extremely easy and doesn't requires TDMP to be in
 Player model has two XML files: Regular model and for ragdoll (both templates which you should use you can find in `Teardown/mods/TDMP/vox/player/` or in the end of this page you can find files of example model).
 Both XML files have strict rule for adding special(important) tags which would help TDMP (and other TDMP compatible mods) know what part of a body is a hand, leg, who "owns" that part of a body and etc.
 ### Regular model
-Regular model's XML file can have any name. In this example it would be called `stig.xml`.
+Regular model's XML file can have any name. In this example it would be called `stig.xml`.  
 There's a code snippet of regular model:
 ```xml
 <prefab version="1">
@@ -109,14 +109,16 @@ Ragdoll using exact the same XML except it uses `playerCorpse` tag instead of `p
 </prefab>
 ```
 ## Adding model to the models list
-To add your model to the model list, you **have** to add these XML files in `spawn.txt` in `TDMP Models` category. Do **not** add it to any another category, it must be exact the same name so TDMP can automatically find your model and add it to the models list. Our example mod's `spawn.txt` would look like this:
+To add your model to the model list, you **have** to add these XML files in `spawn.txt` in `TDMP Models` category. Do **not** add it to any another category, it must be exact the same name so TDMP can automatically find your model and add it to the models list.  
+Our example mod's `spawn.txt` would look like this:
 ```
 stig.xml : TDMP Models/Stig
 stig_ragdoll.xml : TDMP Models/Stig Ragdoll
 ```
 
 Now, after launching TDMP and getting into models list, we can find our model here:
-![image](https://user-images.githubusercontent.com/42438297/209797445-21c4a07c-6ee9-4303-a9ec-127157a510f2.png)
+![image](https://user-images.githubusercontent.com/42438297/209797445-21c4a07c-6ee9-4303-a9ec-127157a510f2.png)  
+
 Sadly we can't add custom icon *at least yet*, so custom models would have random color.
 
 # Conclusion
