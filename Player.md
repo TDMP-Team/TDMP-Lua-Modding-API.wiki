@@ -143,7 +143,25 @@ You can use `Player` metatable for better experience with Player API. To start u
 ```lua
 Player(number playerId | string steamId | table playerStructure)
 ```
-Creates metatable of given player. In argument can be passed player's ID in TDMP table **or** player's steamId **or** player's structure table.
+Creates metatable of given player. In argument can be passed player's ID in TDMP table **or** player's steamId **or** player's structure table.  
+Example of usage:
+```lua
+-- Prints everyone's hp in console
+#include "tdmp/player.lua"
+
+function tick()
+	local players = TDMP_GetPlayers() -- it's good to cache it like that
+
+	for i, ply in ipairs(players) do
+		ply = Player(ply)
+		-- can also be one of these:
+		-- ply = Player(ply.id)
+		-- ply = Player(ply.steamId)
+
+		DebugWatch(ply:Nick(), ply:Health())
+	end
+end
+```
 
 ***
 
