@@ -120,7 +120,15 @@ TDMP_IsPlayerInputPressed(number playerId, number buttonId)
 ```
 Returns whether or not player pressed the given button. **Currently works only with `interact` key**
 1. `number` playerId - Player's id in TDMP's players table
-2. `number` buttonId - ID of a button which we need to check. You can see buttons in `TDMP_IsPlayerInputDown` abive
+2. `number` buttonId - ID of a button which we need to check. You can see buttons in `TDMP_IsPlayerInputDown` above
+
+***
+
+## TDMP_GetPlayerName
+```lua
+TDMP_GetPlayerName(string steamid | number playerId)
+```
+Returns nickname of given player. Takes one argument as string steamId of a player or number playerId
 
 ***
  
@@ -299,3 +307,63 @@ Returns whether or not player have pressed given button. **Currently works only 
 Player:GetInteractShape()
 ```
 Returns shape handle which player can interact with, same as https://teardowngame.com/modding/api.html#GetPlayerInteractShape
+
+***
+
+### Player:SetVisible
+```lua
+Player:SetVisible(bool state)
+```
+Makes player completely invisible (model is hidden, nickname isn't shown), but keeps tool model
+1. `bool` state - Whether or not player is visible
+
+***
+
+### Player:IsVisible
+```lua
+Player:IsVisible()
+```
+Returns whether or not player is currently visible (not hidden)
+
+***
+
+### Player:SetModelVisible
+```lua
+Player:SetModelVisible(bool state)
+```
+Makes player's model invisible (by fully removing it), but keeps tool model and still shows player's nickname
+1. `bool` state - Whether or not player model is visible
+
+***
+
+### Player:IsModelVisible
+```lua
+Player:IsModelVisible()
+```
+Returns whether or not player's model is currently visible (not hidden)
+
+***
+
+### Player:SetColor
+```lua
+Player:SetColor(number r, number g, number b)
+```
+Sets color to a player. Currently used only by chatbox.  
+**NOTE:** Player's color is *not* synced
+
+***
+
+### Player:GetColor
+```lua
+Player:GetColor(bool asTable)
+```
+Returns current player's color. Currently used only by chatbox.  
+**NOTE:** Player's color is *not* synced
+1. `bool` asTable - if not set or false, function will return 3 args of rgb channels: `local r, g, b = ply:GetColor()`  
+In other case would return a table where each element represents rgb channels:
+```lua
+local col = ply:GetColor(1)
+DebugPrint("R: " .. col[1])
+DebugPrint("G: " .. col[2])
+DebugPrint("B: " .. col[3])
+```
