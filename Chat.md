@@ -101,7 +101,7 @@ end)
 
 ***
 
-## TDMP_CanSeeChatMessage
+## TDMP_CanSeeChatMessage (Server only)
 Calls after `TDMP_ChatSuppressMessage` hook if it did not return an empty string. Allows to make certain player not see a message from speaker.
 * `[1]` `string` = steamid of a player who sent the message (speaker)
 * `[2]` `string` = steamid of a listener. Can be speaker too.
