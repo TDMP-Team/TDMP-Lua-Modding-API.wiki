@@ -30,7 +30,7 @@ String containing SteamID of a local player
 ```lua
 number TDMP_MaxPlayers
 ```
-Number representing maximum amount of player on the server. Currently equals to 6
+Number representing maximum amount of player on the server. Currently equals to 8
 
 ***
 
